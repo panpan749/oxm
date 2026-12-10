@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "轨迹 · 欧易交易助手",
+  "version": "0.1.6",
+  "description": "多交易对 EMA/ATR 分析、通知和现货草稿预填。可由用户启用现有保护单的自动止损上调，无模型调用。",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://www.okx.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "轨迹交易助手",
+    "default_popup": "panel.html?popup=1"
+  },
+  "options_page": "panel.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.okx.com/trade-spot/*",
+        "https://www.okx.com/*/trade-spot/*",
+        "https://www.okx.com/trade-swap/*",
+        "https://www.okx.com/*/trade-swap/*"
+      ],
+      "js": [
+        "form-adapter.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src https://www.okx.com"
+  }
+}

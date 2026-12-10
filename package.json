@@ -1,0 +1,16 @@
+{
+  "name": "traildesk-okx-extension",
+  "version": "0.1.6",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "6.2.9",
+    "linkedom": "0.18.15"
+  }
+}
